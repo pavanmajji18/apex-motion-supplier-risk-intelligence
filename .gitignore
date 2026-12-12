@@ -1,0 +1,33 @@
+# Course materials, lecture notes, and reference notebooks
+Project Apex Motion Documents/
+Project_Apex_Motion_Documents.zip
+RF13. Agentic_AI_Introduction_1_/
+RF14. agent_memory/
+*.docx
+L13.*
+L14.*
+Challenge*.txt
+
+# Personal walkthrough scripts
+VIDEO_WALKTHROUGH_SCRIPT.md
+**/VIDEO_WALKTHROUGH_SCRIPT.md
+
+# Secrets and local environment files
+.env
+**/.env
+
+# Local SQLite memory databases
+*.db
+*.db-wal
+*.db-shm
+
+# Virtual environments and Python caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
