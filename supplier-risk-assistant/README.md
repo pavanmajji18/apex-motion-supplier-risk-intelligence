@@ -37,7 +37,6 @@ supplier-risk-assistant/
 |-- .env.example
 |-- .gitignore
 |-- README.md
-|-- VIDEO_WALKTHROUGH_SCRIPT.md
 |-- requirements.txt
 |-- run_checks.py
 |-- demo_checks.ipynb
@@ -127,9 +126,9 @@ pytest -v
 
 ## 5. Verification Screenshots (`docs/screenshots/`)
 
-Capture the following screenshots after running `demo_checks.ipynb` / `run_checks.py` with live keys and save them into `docs/screenshots/`:
+All 8 live verification screenshots were captured after running `demo_checks.ipynb` / `run_checks.py` with live keys and are stored in `docs/screenshots/`:
 
-| Item | Expected Evidence | Screenshot Placeholder |
+| Item | Expected Evidence | Captured Evidence |
 | :--- | :--- | :--- |
 | **LangSmith Trace** | Trace in `apex-motion-supplier-risk-assistant` showing tool calls, token counts, and latency | ![LangSmith Trace](docs/screenshots/langsmith_trace.png) |
 | **Check 1** | Setup & LangSmith initialization, model/endpoint output, and live traced query | ![Check 1 Setup and Tracing](docs/screenshots/check_1_setup_tracing.png) |
