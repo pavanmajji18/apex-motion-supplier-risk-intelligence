@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: apexmotion-sri-api
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      SRI_DB_PATH: /app/data/sri.db
+      AGENT_CHECKPOINT_DB_PATH: /app/data/agent_checkpoints.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - sri_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ui:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: apexmotion-sri-ui
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      API_BASE_URL: http://api:8000
+      SRI_DB_PATH: /app/data/sri.db
+      AGENT_CHECKPOINT_DB_PATH: /app/data/agent_checkpoints.db
+    command: ["streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - sri_data:/app/data
+
+volumes:
+  sri_data:

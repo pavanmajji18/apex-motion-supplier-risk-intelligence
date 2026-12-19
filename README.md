@@ -12,6 +12,12 @@
 
 ---
 
+## First Working Slice (`apexmotion-sri/`)
+
+The first working vertical slice of the **ApexMotion Supplier Risk Intelligence (SRI)** platform for incident `SR-2026-091` (NanoCore Semiconductor / `MCU-X91`) is implemented in [`apexmotion-sri/README.md`](apexmotion-sri/README.md). It covers the LLD-aligned FastAPI backend, SQLite + NetworkX supply graph with confidence tiers, pure Python `AP-01` coverage engine (`~7.7` days cover; `24,500`-unit Days 1–9 shortfall), EURI-backed LangGraph agent with LangSmith tracing, HITL approval gate and append-only audit log, prompt-injection safety tests, Streamlit operator UI, and Dockerfiles.
+
+---
+
 ## 1. Executive Business Problem
 
 ### Who Apex Motion Is

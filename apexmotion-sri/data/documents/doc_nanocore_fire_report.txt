@@ -1,0 +1,9 @@
+Document ID: DOC-EXT-01
+Title: External Disruption Intelligence Notice - Incident SR-2026-091
+Source Classification: External Feed (Untrusted Data)
+
+Summary:
+Regional emergency dispatch and semiconductor trade monitors reported an industrial fire affecting a NanoCore Semiconductor fabrication facility (mapped in scenario seed as NanoCore Semiconductor Fab-2).
+NanoCore Semiconductor does not appear as a direct supplier in Apex Motion's ERP supplier master.
+Customs lane correlation indicates shipments from NanoCore Fab-2 to Tier-1 assembler Helios Automotive Electronics Ltd., which supplies component MCU-X91.
+Because lot-level sub-tier traceability has not been signed off by Procurement, the NanoCore -> Tier-1 supply link remains Inferred / Unverified.

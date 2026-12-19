@@ -1,0 +1,8 @@
+Document ID: DOC-ALT-02
+Title: Alternate Sourcing Summary - MCU-X91A (Vortex Microelectronics GmbH)
+Source Classification: Internal Procurement & Engineering Draft (Assumed Scenario Data)
+
+Summary:
+Vortex Microelectronics GmbH declared availability of MCU-X91A, a candidate pin-compatible microcontroller for MCU-X91.
+Assumed commercial parameters: 5-day expedited lead time, minimum order quantity (MOQ) 10,000 units, quoted unit price USD 4.85.
+Constraints: Component Engineering compatibility validation, SQE lot qualification, and dual-source contract amendment review remain pending before any purchase commitment can be released.

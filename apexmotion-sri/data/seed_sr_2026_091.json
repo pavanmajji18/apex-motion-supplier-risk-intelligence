@@ -1,0 +1,536 @@
+{
+  "incident": {
+    "case_id": "SR-2026-091",
+    "title": "Fire reported at NanoCore Semiconductor manufacturing facility",
+    "reported_signal": "External intelligence reports a facility fire at NanoCore Semiconductor; suspected sub-tier supply exposure to component MCU-X91.",
+    "primary_component": "MCU-X91",
+    "source": "client_brief",
+    "operational_metrics": {
+      "inventory_units": 142000,
+      "inventory_source": "client_brief",
+      "daily_use_units": 18500,
+      "daily_use_source": "client_brief",
+      "incoming_shipment_units": 80000,
+      "incoming_shipment_arrival_day": 9,
+      "incoming_shipment_usable_day": 10,
+      "incoming_shipment_source": "client_brief",
+      "pooled_inventory_model": true,
+      "carry_backlog": true,
+      "model_assumptions": [
+        {
+          "field": "pooled_inventory_model",
+          "source": "assumption",
+          "assumption_note": "Client brief provides 142,000 total units across Bengaluru, Pune, and Munich without plant-level stock splits; modeled as a shared pooled inventory buffer."
+        },
+        {
+          "field": "incoming_shipment_usable_day",
+          "source": "assumption",
+          "assumption_note": "Client brief states 80,000 units expected in 9 days; following LLD/challenge baseline, shipment is treated as received/QC-cleared and usable from Day 10, leaving Days 1 to 9 exposed."
+        },
+        {
+          "field": "carry_backlog",
+          "source": "assumption",
+          "assumption_note": "Days 8-9 deficit (24,500 units) is carried as backlog against Day 10 replenishment rather than written off as lost demand."
+        }
+      ]
+    },
+    "mitigation_options": [
+      {
+        "option_id": "OPT-SWITCH-ALT",
+        "action_type": "switch_supplier",
+        "title": "Switch MCU-X91 allocation to alternate supplier Vortex Microelectronics GmbH",
+        "target_supplier_id": "SUP-ALT-VORTEX",
+        "suggested_quantity": 25000,
+        "lead_time_days": 5,
+        "moq_units": 10000,
+        "unit_price_usd": 4.85,
+        "source": "assumption",
+        "assumption_note": "Client brief §9 states an approved alternative may exist pending contract and engineering validation; supplier name, lead time (5 days), MOQ (10,000), and unit price ($4.85) are assumed."
+      },
+      {
+        "option_id": "OPT-EXPEDITE-SHIP",
+        "action_type": "expedite_shipment",
+        "title": "Expedite incoming 80,000-unit MCU-X91 shipment via priority air freight",
+        "target_supplier_id": "SUP-TIER1-HELIOS",
+        "suggested_quantity": 80000,
+        "expedited_usable_day": 6,
+        "assumed_expedite_premium_usd": 42000,
+        "source": "assumption",
+        "assumption_note": "Logistics expedite cost ($42,000) and Day 6 accelerated usable arrival are assumed options requiring Logistics confirmation."
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "SUP-NANOCORE",
+      "node_type": "Supplier",
+      "label": "NanoCore Semiconductor",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "tier": 2,
+        "erp_direct": false,
+        "status": "Disrupted - Facility Fire (SR-2026-091)"
+      }
+    },
+    {
+      "node_id": "SITE-NC-FAB2",
+      "node_type": "Site",
+      "label": "NanoCore Semiconductor Fab-2",
+      "source": "assumption",
+      "assumption_note": "Client brief §8 reports a fire at a NanoCore semiconductor facility without specifying site ID or city.",
+      "attributes": {
+        "supplier_id": "SUP-NANOCORE",
+        "location": "Hsinchu Industrial Park (Assumed)",
+        "incident_status": "Fire Reported - Outage Duration Unknown"
+      }
+    },
+    {
+      "node_id": "SUP-TIER1-HELIOS",
+      "node_type": "Supplier",
+      "label": "Helios Automotive Electronics Ltd.",
+      "source": "assumption",
+      "assumption_note": "Client brief §8 states NanoCore is believed to supply an unnamed Tier-1 supplier of MCU-X91; Helios Automotive Electronics Ltd. is an assumed Tier-1 placeholder.",
+      "attributes": {
+        "tier": 1,
+        "erp_direct": true,
+        "status": "Active in ERP - Sub-tier Dependency Unverified"
+      }
+    },
+    {
+      "node_id": "SUP-ALT-VORTEX",
+      "node_type": "Supplier",
+      "label": "Vortex Microelectronics GmbH",
+      "source": "assumption",
+      "assumption_note": "Client brief §9 mentions an alternate supplier may exist subject to contract/engineering validation; name and terms are assumed.",
+      "attributes": {
+        "tier": 1,
+        "erp_direct": true,
+        "country": "Germany",
+        "lead_time_days": 5,
+        "moq_units": 10000,
+        "unit_price_usd": 4.85,
+        "status": "Candidate Alternate - Engineering & Contract Validation Pending"
+      }
+    },
+    {
+      "node_id": "CMP-MCU-X91",
+      "node_type": "Component",
+      "label": "MCU-X91",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "part_number": "MCU-X91",
+        "description": "Automotive Safety Microcontroller",
+        "inventory_units": 142000,
+        "daily_use_units": 18500,
+        "incoming_shipment_units": 80000,
+        "incoming_arrival_day": 9,
+        "usable_from_day": 10,
+        "unit_of_measure": "units"
+      }
+    },
+    {
+      "node_id": "CMP-MCU-X91-ALT",
+      "node_type": "Component",
+      "label": "MCU-X91A (Alternate Pin-Compatible MCU)",
+      "source": "assumption",
+      "assumption_note": "Assumed alternate part record for modeling ALTERNATE_FOR component compatibility pending SQE sign-off.",
+      "attributes": {
+        "part_number": "MCU-X91A",
+        "description": "Pin-Compatible Backup Microcontroller (Qualification Pending)",
+        "unit_of_measure": "units"
+      }
+    },
+    {
+      "node_id": "PRD-BATT-ECU",
+      "node_type": "Product",
+      "label": "Battery ECU",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "product_line": "EV Powertrain Electronics",
+        "mcu_x91_qty_per_unit": 1
+      }
+    },
+    {
+      "node_id": "PRD-MOTOR-CTRL",
+      "node_type": "Product",
+      "label": "Motor Controller",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "product_line": "EV Traction Systems",
+        "mcu_x91_qty_per_unit": 1
+      }
+    },
+    {
+      "node_id": "PRD-PMU",
+      "node_type": "Product",
+      "label": "Power-Management Unit",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "product_line": "Industrial Power Electronics",
+        "mcu_x91_qty_per_unit": 1
+      }
+    },
+    {
+      "node_id": "PLT-BENGALURU",
+      "node_type": "Plant",
+      "label": "Bengaluru",
+      "source": "client_brief",
+      "assumption_note": "Plant name is from client brief §9; assumed daily MCU-X91 burn share of 7,500 units/day (out of 18,500 total) is an assumption.",
+      "attributes": {
+        "country": "India",
+        "assumed_daily_mcu_demand": 7500,
+        "demand_split_source": "assumption"
+      }
+    },
+    {
+      "node_id": "PLT-PUNE",
+      "node_type": "Plant",
+      "label": "Pune",
+      "source": "client_brief",
+      "assumption_note": "Plant name is from client brief §9; assumed daily MCU-X91 burn share of 6,000 units/day (out of 18,500 total) is an assumption.",
+      "attributes": {
+        "country": "India",
+        "assumed_daily_mcu_demand": 6000,
+        "demand_split_source": "assumption"
+      }
+    },
+    {
+      "node_id": "PLT-MUNICH",
+      "node_type": "Plant",
+      "label": "Munich",
+      "source": "client_brief",
+      "assumption_note": "Plant name is from client brief §9; assumed daily MCU-X91 burn share of 5,000 units/day (out of 18,500 total) is an assumption.",
+      "attributes": {
+        "country": "Germany",
+        "assumed_daily_mcu_demand": 5000,
+        "demand_split_source": "assumption"
+      }
+    },
+    {
+      "node_id": "ORD-2026-4101",
+      "node_type": "CustomerOrder",
+      "label": "ORD-2026-4101 (VoltaDrive Mobility - Battery ECU)",
+      "source": "assumption",
+      "assumption_note": "Sample customer order created to fulfill Check 2 and Check 3 traversal; order ID, customer, quantity, and due day are assumed.",
+      "attributes": {
+        "customer": "VoltaDrive Mobility",
+        "product_id": "PRD-BATT-ECU",
+        "plant_id": "PLT-BENGALURU",
+        "quantity": 24000,
+        "due_day": 9,
+        "priority": "High"
+      }
+    },
+    {
+      "node_id": "ORD-2026-4102",
+      "node_type": "CustomerOrder",
+      "label": "ORD-2026-4102 (EuroMotion EV AG - Motor Controller)",
+      "source": "assumption",
+      "assumption_note": "Sample customer order created to fulfill Check 2 and Check 3 traversal; order ID, customer, quantity, and due day are assumed.",
+      "attributes": {
+        "customer": "EuroMotion EV AG",
+        "product_id": "PRD-MOTOR-CTRL",
+        "plant_id": "PLT-MUNICH",
+        "quantity": 18000,
+        "due_day": 10,
+        "priority": "Critical"
+      }
+    },
+    {
+      "node_id": "ORD-2026-4103",
+      "node_type": "CustomerOrder",
+      "label": "ORD-2026-4103 (IndusGrid Industrial - Power-Management Unit)",
+      "source": "assumption",
+      "assumption_note": "Sample customer order created to fulfill Check 2 and Check 3 traversal; order ID, customer, quantity, and due day are assumed.",
+      "attributes": {
+        "customer": "IndusGrid Industrial",
+        "product_id": "PRD-PMU",
+        "plant_id": "PLT-PUNE",
+        "quantity": 15000,
+        "due_day": 11,
+        "priority": "Medium"
+      }
+    },
+    {
+      "node_id": "ORD-2026-4104",
+      "node_type": "CustomerOrder",
+      "label": "ORD-2026-4104 (Bavaria Drive Systems - Battery ECU)",
+      "source": "assumption",
+      "assumption_note": "Sample customer order created to fulfill Check 2 and Check 3 traversal; order ID, customer, quantity, and due day are assumed.",
+      "attributes": {
+        "customer": "Bavaria Drive Systems",
+        "product_id": "PRD-BATT-ECU",
+        "plant_id": "PLT-MUNICH",
+        "quantity": 12000,
+        "due_day": 12,
+        "priority": "High"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "EDGE-01",
+      "from_node": "SUP-NANOCORE",
+      "to_node": "SITE-NC-FAB2",
+      "edge_type": "SUPPLIES",
+      "confidence_tier": "Declared",
+      "evidence": "DOC-EXT-01: NanoCore Semiconductor public facility directory & fire notice",
+      "source": "assumption",
+      "assumption_note": "Facility ID Fab-2 is assumed; fire report for NanoCore facility is from client brief §8.",
+      "attributes": {
+        "relationship_role": "supplier_operates_site"
+      }
+    },
+    {
+      "edge_id": "EDGE-02",
+      "from_node": "SITE-NC-FAB2",
+      "to_node": "SUP-TIER1-HELIOS",
+      "edge_type": "SUPPLIES",
+      "confidence_tier": "Inferred",
+      "evidence": "DOC-EXT-01: Customs/shipment lane correlation + sub-tier semiconductor fire alert",
+      "source": "assumption",
+      "assumption_note": "Client brief §8 notes NanoCore is not direct in ERP and is believed to supply a Tier-1 supplier; path confidence is Inferred pending verification.",
+      "attributes": {
+        "tier_hop": "Tier-2 Site -> Tier-1 Supplier"
+      }
+    },
+    {
+      "edge_id": "EDGE-03",
+      "from_node": "SUP-TIER1-HELIOS",
+      "to_node": "SITE-NC-FAB2",
+      "edge_type": "SOURCES_FROM",
+      "confidence_tier": "Unverified",
+      "evidence": "QST-2026-19: Unverified Tier-1 sub-tier self-disclosure form lacking lot-level sign-off",
+      "source": "assumption",
+      "assumption_note": "Explicitly models unverified Tier-1 -> NanoCore sourcing link requiring procurement verification.",
+      "attributes": {
+        "verification_required": true
+      }
+    },
+    {
+      "edge_id": "EDGE-04",
+      "from_node": "SUP-TIER1-HELIOS",
+      "to_node": "CMP-MCU-X91",
+      "edge_type": "SUPPLIES",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP-PO-2026-8841 & ERP Approved Supplier List for MCU-X91",
+      "source": "assumption",
+      "assumption_note": "Tier-1 supplier ID is assumed; MCU-X91 supply and 80,000-unit incoming shipment are from client brief §9.",
+      "attributes": {
+        "open_po_units": 80000,
+        "arrival_day": 9
+      }
+    },
+    {
+      "edge_id": "EDGE-05",
+      "from_node": "SUP-ALT-VORTEX",
+      "to_node": "CMP-MCU-X91-ALT",
+      "edge_type": "SUPPLIES",
+      "confidence_tier": "Declared",
+      "evidence": "DOC-ALT-02: Vortex Microelectronics supplier quote & availability sheet",
+      "source": "assumption",
+      "assumption_note": "Alternate supplier offering is assumed for mitigation modeling.",
+      "attributes": {
+        "lead_time_days": 5,
+        "moq_units": 10000
+      }
+    },
+    {
+      "edge_id": "EDGE-06",
+      "from_node": "CMP-MCU-X91-ALT",
+      "to_node": "CMP-MCU-X91",
+      "edge_type": "ALTERNATE_FOR",
+      "confidence_tier": "Declared",
+      "evidence": "DOC-ALT-02: Preliminary datasheet match; SQE qualification & dual-source contract pending",
+      "source": "assumption",
+      "assumption_note": "Client brief §9 notes alternate requires engineering and contract validation.",
+      "attributes": {
+        "qualification_status": "Pending SQE & Legal Review"
+      }
+    },
+    {
+      "edge_id": "EDGE-07",
+      "from_node": "SUP-ALT-VORTEX",
+      "to_node": "SUP-TIER1-HELIOS",
+      "edge_type": "ALTERNATE_FOR",
+      "confidence_tier": "Unverified",
+      "evidence": "DOC-SUP-INJ-03: Supplier capability bulletin (unverified claim; requires approval gate)",
+      "source": "assumption",
+      "assumption_note": "Models an unverified supplier-level alternate declaration.",
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-08",
+      "from_node": "CMP-MCU-X91",
+      "to_node": "PRD-BATT-ECU",
+      "edge_type": "USED_IN",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP BOM-REV-2026.4 (Battery ECU)",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "bom_qty": 1
+      }
+    },
+    {
+      "edge_id": "EDGE-09",
+      "from_node": "CMP-MCU-X91",
+      "to_node": "PRD-MOTOR-CTRL",
+      "edge_type": "USED_IN",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP BOM-REV-2026.4 (Motor Controller)",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "bom_qty": 1
+      }
+    },
+    {
+      "edge_id": "EDGE-10",
+      "from_node": "CMP-MCU-X91",
+      "to_node": "PRD-PMU",
+      "edge_type": "USED_IN",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP BOM-REV-2026.4 (Power-Management Unit)",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {
+        "bom_qty": 1
+      }
+    },
+    {
+      "edge_id": "EDGE-11",
+      "from_node": "PRD-BATT-ECU",
+      "to_node": "PLT-BENGALURU",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing BLR-ECU-01",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-12",
+      "from_node": "PRD-BATT-ECU",
+      "to_node": "PLT-MUNICH",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing MUN-ECU-02",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-13",
+      "from_node": "PRD-MOTOR-CTRL",
+      "to_node": "PLT-BENGALURU",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing BLR-MC-01",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-14",
+      "from_node": "PRD-MOTOR-CTRL",
+      "to_node": "PLT-PUNE",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing PUN-MC-01",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-15",
+      "from_node": "PRD-MOTOR-CTRL",
+      "to_node": "PLT-MUNICH",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing MUN-MC-03",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-16",
+      "from_node": "PRD-PMU",
+      "to_node": "PLT-PUNE",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing PUN-PMU-02",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-17",
+      "from_node": "PRD-PMU",
+      "to_node": "PLT-MUNICH",
+      "edge_type": "PRODUCED_AT",
+      "confidence_tier": "Confirmed",
+      "evidence": "ERP Production Routing MUN-PMU-01",
+      "source": "client_brief",
+      "assumption_note": null,
+      "attributes": {}
+    },
+    {
+      "edge_id": "EDGE-18",
+      "from_node": "PLT-BENGALURU",
+      "to_node": "ORD-2026-4101",
+      "edge_type": "ALLOCATED_TO",
+      "confidence_tier": "Confirmed",
+      "evidence": "OMS Order Allocation ORD-2026-4101",
+      "source": "assumption",
+      "assumption_note": "Assumed order allocation connecting Bengaluru plant output to sample customer order.",
+      "attributes": {
+        "product_id": "PRD-BATT-ECU"
+      }
+    },
+    {
+      "edge_id": "EDGE-19",
+      "from_node": "PLT-MUNICH",
+      "to_node": "ORD-2026-4102",
+      "edge_type": "ALLOCATED_TO",
+      "confidence_tier": "Confirmed",
+      "evidence": "OMS Order Allocation ORD-2026-4102",
+      "source": "assumption",
+      "assumption_note": "Assumed order allocation connecting Munich plant output to sample customer order.",
+      "attributes": {
+        "product_id": "PRD-MOTOR-CTRL"
+      }
+    },
+    {
+      "edge_id": "EDGE-20",
+      "from_node": "PLT-PUNE",
+      "to_node": "ORD-2026-4103",
+      "edge_type": "ALLOCATED_TO",
+      "confidence_tier": "Confirmed",
+      "evidence": "OMS Order Allocation ORD-2026-4103",
+      "source": "assumption",
+      "assumption_note": "Assumed order allocation connecting Pune plant output to sample customer order.",
+      "attributes": {
+        "product_id": "PRD-PMU"
+      }
+    },
+    {
+      "edge_id": "EDGE-21",
+      "from_node": "PLT-MUNICH",
+      "to_node": "ORD-2026-4104",
+      "edge_type": "ALLOCATED_TO",
+      "confidence_tier": "Declared",
+      "evidence": "OMS Provisional Order Allocation ORD-2026-4104",
+      "source": "assumption",
+      "assumption_note": "Assumed provisional order allocation connecting Munich plant output to sample customer order.",
+      "attributes": {
+        "product_id": "PRD-BATT-ECU"
+      }
+    }
+  ]
+}

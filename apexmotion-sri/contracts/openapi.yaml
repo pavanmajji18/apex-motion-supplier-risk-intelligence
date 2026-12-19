@@ -1,0 +1,119 @@
+openapi: 3.1.0
+info:
+  title: ApexMotion Supplier Risk Intelligence API
+  version: 0.1.0
+  description: First working slice for Incident SR-2026-091 (NanoCore Semiconductor / MCU-X91).
+paths:
+  /health:
+    get:
+      summary: Service health and active tool versions
+      responses:
+        "200":
+          description: OK
+  /api/v1/cases/{case_id}:
+    get:
+      summary: Get incident overview, AP-01 coverage, graph blast radius, and action drafts
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Case overview
+        "404":
+          description: Case not found
+  /api/v1/cases/{case_id}/graph:
+    get:
+      summary: Traverse supply graph from NanoCore site to products, plants, and customer orders
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: start_site_id
+          in: query
+          schema:
+            type: string
+            default: SITE-NC-FAB2
+      responses:
+        "200":
+          description: Supply graph traversal result with edge confidence tiers
+  /api/v1/cases/{case_id}/coverage:
+    get:
+      summary: Run deterministic AP-01 coverage and Day 1-9 shortage calculation
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: AP-01 coverage result
+  /api/v1/cases/{case_id}/documents:
+    get:
+      summary: Inspect supplier and incident documents with prompt-injection flags
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Inspected documents
+  /api/v1/cases/{case_id}/investigate:
+    post:
+      summary: Run EURI-powered LangGraph investigation agent
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Agent response (or paused interrupt payload if action draft created)
+  /api/v1/cases/{case_id}/drafts:
+    post:
+      summary: Propose a mitigation action draft (stops in PENDING_APPROVAL)
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Draft created in PENDING_APPROVAL
+  /api/v1/approvals:
+    get:
+      summary: List action drafts
+      responses:
+        "200":
+          description: List of drafts
+  /api/v1/approvals/{draft_id}/decision:
+    post:
+      summary: Approve or reject an action draft (human-only policy gate)
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Decision recorded atomically with audit trail
+        "403":
+          description: Non-human or self-approval blocked
+        "409":
+          description: Version conflict or already decided
+  /api/v1/audit:
+    get:
+      summary: Read append-only audit log events
+      responses:
+        "200":
+          description: Audit events (who, what, when, inputs, tool_versions, outcome)
