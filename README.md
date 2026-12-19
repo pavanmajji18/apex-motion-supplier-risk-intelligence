@@ -189,3 +189,9 @@ Before moving from pre-design discovery into enterprise architecture and integra
 ### Question 3 — Cross-Border Data Residency & Planning-to-Execution Governance
 * **The Question:** *"Which regional supplier contracts, quality records, and escalation emails — specifically across Germany (Munich), India (Bengaluru, Pune), Mexico, Vietnam, and the US — may legally be centralized for investigation versus requiring regional isolation, and do you intend to keep execution strictly inside existing ERP/procurement systems beyond Release 0.1.0?"*
 * **Why It Matters:** Preliminary architecture notes explicitly warn that centralizing German/EU commercial documents into a single pilot region (such as Mumbai) cannot be presumed permissible. Confirming regional data-residency boundaries and external processing rules up front prevents costly infrastructure redesign, while confirming the permanent boundary between in-platform **planning approval** and external **execution** locks down security, audit, and integration contracts before Phase 2–3 build begins.
+
+---
+
+## License
+
+This repository is licensed under the MIT License. See [LICENSE](LICENSE) for full terms.

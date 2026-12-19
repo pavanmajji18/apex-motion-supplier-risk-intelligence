@@ -133,3 +133,9 @@ docker compose -f infra/docker-compose.yml up --build
 
 ### LangSmith Agent Trace (`gpt-6.1-sol` via EURI API)
 ![LangSmith Trace](docs/screenshots/langsmith_trace.png)
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](../LICENSE) for full terms.

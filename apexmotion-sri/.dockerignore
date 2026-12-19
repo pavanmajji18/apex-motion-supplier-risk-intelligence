@@ -1,0 +1,30 @@
+# Secrets and local environment files
+.env
+**/.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Local SQLite / database state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Python caches
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+
+# VCS & IDE metadata
+.git/
+.vscode/
+.idea/
+
+# Non-runtime directories & local reference files
+tests/
+docs/
+*.docx
+Challenge*.txt

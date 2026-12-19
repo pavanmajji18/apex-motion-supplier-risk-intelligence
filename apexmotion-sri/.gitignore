@@ -26,7 +26,7 @@ __pycache__/
 build/
 dist/
 
-# Course reference & prompt files
+# Local reference documents and scratch notes
 *.docx
 Challenge*.txt
 
