@@ -1,6 +1,15 @@
 # ApexMotion Supplier Risk Intelligence — Architecture Note (Incident `SR-2026-091`)
 
-**Deliverable:** [`ApexMotion_NanoCore_Architecture_Note.pdf`](./ApexMotion_NanoCore_Architecture_Note.pdf) *(verified 1-page architecture brief & data-flow diagram)*
+## Deliverables
+
+| Deliverable | File | Description |
+| :--- | :--- | :--- |
+| **Architecture Note PDF** | [`ApexMotion_NanoCore_Architecture_Note.pdf`](./ApexMotion_NanoCore_Architecture_Note.pdf) | Verified 1-page architecture brief & data-flow diagram (`SR-2026-091`) |
+| **Updated One-Page Resume PDF** | [`Pavan_Kumar_Majji_One_Page_Resume.pdf`](./Pavan_Kumar_Majji_One_Page_Resume.pdf) | Verified 1-page AI Engineer & FDE resume (privacy-safe for public GitHub) |
+
+## Pod Discussion Component
+
+In the pod discussion, I will explain the deterministic Decimal AP-01 coverage engine and how it pairs with the LangGraph human-only approval gate and append-only SQLite audit log to eliminate LLM arithmetic hallucination on Incident SR-2026-091.
 
 ---
 
