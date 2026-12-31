@@ -8,9 +8,11 @@ L13.*
 L14.*
 Challenge*.txt
 
-# Personal walkthrough scripts
+# Personal walkthrough & pod notes
 VIDEO_WALKTHROUGH_SCRIPT.md
 **/VIDEO_WALKTHROUGH_SCRIPT.md
+POD_SUBMISSION_NOTES.md
+**/POD_SUBMISSION_NOTES.md
 
 # Secrets and local environment files
 .env
